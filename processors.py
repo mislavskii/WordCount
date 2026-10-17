@@ -69,3 +69,14 @@ class DocProcessor(Processor):
                         text = paragraph.text.strip()
                         if text and text not in self.paragraphs:
                             self.paragraphs.append(text)
+
+
+class HtmlProcessor(Processor):
+
+    def __init__(self, path) -> None:
+        # TODO: Get it open an htm[l] file at `path` and cook a pot of BeautifulSoup of it. Use self.document as the pot. 
+        pass
+
+    def get_paragraphs(self):
+        self.paragraphs = []
+        # TODO: populate the above list with textual contents of each tag from the soup cooked in `self.document` at `__init__`
