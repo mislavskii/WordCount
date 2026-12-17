@@ -30,10 +30,14 @@ class  StringFinder:
 
     def output_results(self):
         time_pattern = "%Y-%m-%d %H:%M:%S"
-        query = self.query
+        pattern = re.compile(re.escape(self.query), re.IGNORECASE)
+
+        def highlight(match):
+            return f'>>{match.group(0)}<<'
+
         for file, hits in sorted(self.matches, key=lambda x: x[0].stat().st_mtime, reverse=True):
             last_modified = file.stat().st_mtime
             print(file.path, dt.fromtimestamp(last_modified).strftime(time_pattern))
             for hit in hits:
-                print('\t' + re.sub(query, f'>>{query}<<', hit), '\n')
+                print('\t' + pattern.sub(highlight, hit), '\n')
             print()
